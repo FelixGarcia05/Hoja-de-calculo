@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de calculo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Plantilla de calculo</h1>
+            <p>Resolucion de problemas de Programacion Lineal</p>
+        </header>
+
+        <div class="card">
+            <h2>Configuración del Problema</h2>
+            <div class="setup-controls">
+                <div class="input-group">
+                    <label for="num-vars">Variables de Decisión</label>
+                    <input type="number" id="num-vars" value="2" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="num-constraints">Restricciones</label>
+                    <input type="number" id="num-constraints" value="3" min="1">
+                </div>
+                <button id="generate-matrix-btn">Crear espacios</button>
+            </div>
+        </div>
+
+        <div id="tabs-container" class="hidden">
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="simple-simplex">Simplex Simple</button>
+                <button class="tab-btn" data-tab="two-phase">Método de Dos Fases</button>
+                <button class="tab-btn" data-tab="big-m">Método de la Gran M</button>
+            </div>
+
+            <div id="simple-simplex-content" class="tab-content active">
+                <div class="card">
+                    <div class="objective-function">
+                        <h3>Función Objetivo (Z)</h3>
+                        <div class="radio-group">
+                            <input type="radio" id="maximize-ss" name="objective-type-ss" value="maximize" checked>
+                            <label for="maximize-ss">Maximizar</label>
+                            <input type="radio" id="minimize-ss" name="objective-type-ss" value="minimize">
+                            <label for="minimize-ss">Minimizar</label>
+                        </div>
+                        <div id="objective-coeffs-ss" class="coeffs-container"></div>
+                    </div>
+                    <div class="constraints-section">
+                        <h3>Restricciones</h3>
+                        <div id="constraints-grid-ss"></div>
+                    </div>
+                    <button class="solve-button" data-method="simple-simplex">Resolver con  método Simplex Simple</button>
+                </div>
+                <div id="output-ss" class="output-container"></div>
+            </div>
+
+            <div id="two-phase-content" class="tab-content">
+                <div class="card">
+                    <div class="objective-function">
+                        <h3>Función Objetivo (Z)</h3>
+                        <div class="radio-group">
+                            <input type="radio" id="maximize-2p" name="objective-type-2p" value="maximize" checked>
+                            <label for="maximize-2p">Maximizar</label>
+                            <input type="radio" id="minimize-2p" name="objective-type-2p" value="minimize">
+                            <label for="minimize-2p">Minimizar</label>
+                        </div>
+                        <div id="objective-coeffs-2p" class="coeffs-container"></div>
+                    </div>
+                    <div class="constraints-section">
+                        <h3>Restricciones</h3>
+                        <div id="constraints-grid-2p"></div>
+                    </div>
+                    <button class="solve-button" data-method="two-phase">Resolver con método Dos Fases</button>
+                </div>
+                <div id="output-2p" class="output-container"></div>
+            </div>
+
+            <div id="big-m-content" class="tab-content">
+                <div class="card">
+                    <div class="objective-function">
+                        <h3>Función Objetivo (Z)</h3>
+                        <div class="radio-group">
+                            <input type="radio" id="maximize-bm" name="objective-type-bm" value="maximize" checked>
+                            <label for="maximize-bm">Maximizar</label>
+                            <input type="radio" id="minimize-bm" name="objective-type-bm" value="minimize">
+                            <label for="minimize-bm">Minimizar</label>
+                        </div>
+                        <div id="objective-coeffs-bm" class="coeffs-container"></div>
+                    </div>
+                    <div class="constraints-section">
+                        <h3>Restricciones</h3>
+                        <div id="constraints-grid-bm"></div>
+                    </div>
+                    <button class="solve-button" data-method="big-m">Resolver con método Gran M</button>
+                </div>
+                <div id="output-bm" class="output-container"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
